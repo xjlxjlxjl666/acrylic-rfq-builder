@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acrylic RFQ Builder - turn a rough idea into a factory-ready enquiry</title>
+<meta name="description" content="Build a complete, factory-ready acrylic request for quotation in two minutes. Item, finishing, packaging, order terms and the exact questions your supplier must answer. Free, browser based, no sign-up.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">JAYI</span>
+      <span class="brand-text">ACRYLIC INDUSTRY LIMITED<span class="brand-sub">Acrylic games &amp; components since 2004</span></span>
+    </div>
+    <nav class="topnav">
+      <a href="#tool">Builder</a>
+      <a href="#receiver">Who receives it</a>
+      <a href="https://github.com/xjlxjlxjl666/acrylic-rfq-builder" target="_blank" rel="noopener">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero wrap">
+  <p class="eyebrow">Free tool for importers, distributors and game brands</p>
+  <h1>Acrylic RFQ Builder</h1>
+  <p class="lede">
+    A rough idea, a photo or a drawing is enough to start - but a supplier can only quote
+    accurately when the specification is complete. Fill the form on the left and this tool writes a
+    structured, factory-ready request for quotation: item, finishing, packaging, order terms, and the
+    ten questions every acrylic supplier should be answering on the first reply.
+  </p>
+  <ul class="hero-points">
+    <li>Nothing to install, no account, no upload - everything runs in your browser.</li>
+    <li>Quote in the currency you actually buy in - USD, EUR, GBP or AUD.</li>
+    <li>Copy it into an email, or download it as a text file for your purchasing file.</li>
+  </ul>
+</section>
+
+<section id="tool" class="tool wrap">
+  <form class="panel form" id="rfq-form" autocomplete="off">
+    <div class="panel-head">
+      <h2>Specification</h2>
+      <p>Only the item name is required. Everything else sharpens the quotation.</p>
+    </div>
+
+    <fieldset>
+      <legend>1. Item</legend>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Product type</span>
+          <select id="productType">
+            <option value="Acrylic mahjong set" selected>Acrylic mahjong set</option>
+            <option value="Acrylic board game">Acrylic board game</option>
+            <option value="Acrylic game pieces / tokens">Acrylic game pieces / tokens</option>
+            <option value="Acrylic puzzle frame">Acrylic puzzle frame</option>
+            <option value="Acrylic display stand">Acrylic display stand</option>
+            <option value="Custom acrylic component">Custom acrylic component</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Item name / reference</span>
+          <input id="itemName" type="text" placeholder="e.g. 144-tile travel mahjong set" maxlength="90">
+        </label>
+      </div>
+
+      <div class="grid three">
+        <label class="field">
+          <span>Length</span>
+          <span class="unit-input"><input id="sizeL" type="number" min="0" step="0.1" placeholder="260"><em>mm</em></span>
+        </label>
+        <label class="field">
+          <span>Width</span>
+          <span class="unit-input"><input id="sizeW" type="number" min="0" step="0.1" placeholder="130"><em>mm</em></span>
+        </label>
+        <label class="field">
+          <span>Thickness</span>
+          <span class="unit-input"><input id="sizeT" type="number" min="0" step="0.1" placeholder="20"><em>mm</em></span>
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Material</span>
+          <select id="material">
+            <option value="Cast acrylic (PMMA)">Cast acrylic (PMMA)</option>
+            <option value="Extruded acrylic (PMMA)">Extruded acrylic (PMMA)</option>
+            <option value="Cast acrylic, clear body with colour core">Cast acrylic, clear body with colour core</option>
+            <option value="Acrylic with PETG parts">Acrylic with PETG parts</option>
+            <option value="Not decided - please advise">Not decided - please advise</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Colour / hue</span>
+          <input id="colour" type="text" placeholder="e.g. ivory body, Pantone 186 C face" maxlength="90">
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Branding / finishing</span>
+          <select id="finish">
+            <option value="Laser engraved logo">Laser engraved logo</option>
+            <option value="Laser engraved + polished edges">Laser engraved + polished edges</option>
+            <option value="UV full-colour print">UV full-colour print</option>
+            <option value="Screen print, solid colour">Screen print, solid colour</option>
+            <option value="Engraving plus UV print">Engraving plus UV print</option>
+            <option value="Inlay / foil accent">Inlay / foil accent</option>
+            <option value="Plain, no branding">Plain, no branding</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Packaging</span>
+          <select id="packaging">
+            <option value="Poly bag, bulk carton">Poly bag, bulk carton</option>
+            <option value="Printed retail box">Printed retail box</option>
+            <option value="Printed retail box + sleeve">Printed retail box + sleeve</option>
+            <option value="Rigid gift box with foam insert">Rigid gift box with foam insert</option>
+            <option value="Marketplace-ready packaging with barcode">Marketplace-ready packaging with barcode</option>
+            <option value="Not decided - please advise">Not decided - please advise</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Order</legend>
+
+      <div class="grid three">
+        <label class="field">
+          <span>Quantity (main)</span>
+          <span class="unit-input"><input id="quantity" type="number" min="0" step="1" placeholder="500"><em>sets</em></span>
+        </label>
+        <label class="field">
+          <span>Also quote at</span>
+          <span class="unit-input"><input id="quantity2" type="number" min="0" step="1" placeholder="1000 (optional)"><em>sets</em></span>
+        </label>
+        <label class="field">
+          <span>Currency</span>
+          <select id="currency">
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="AUD">AUD</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid three">
+        <label class="field">
+          <span>Incoterm</span>
+          <select id="incoterm">
+            <option value="FOB">FOB</option>
+            <option value="EXW">EXW</option>
+            <option value="CIF">CIF</option>
+            <option value="CFR">CFR</option>
+            <option value="DAP">DAP</option>
+            <option value="DDP">DDP</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Destination port / city</span>
+          <input id="port" type="text" placeholder="e.g. Hamburg" maxlength="60">
+        </label>
+        <label class="field">
+          <span>Target unit price</span>
+          <span class="unit-input"><input id="targetPrice" type="number" min="0" step="0.01" placeholder="optional"><em id="priceUnit">USD</em></span>
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Required delivery date</span>
+          <input id="deliveryDate" type="date">
+        </label>
+        <label class="field">
+          <span>Sample before production order</span>
+          <select id="sample">
+            <option value="Yes - physical pre-production sample">Yes - physical pre-production sample</option>
+            <option value="Yes - 3D render first, then sample">Yes - 3D render first, then sample</option>
+            <option value="No - proceed against the drawing">No - proceed against the drawing</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Notes for the supplier</span>
+        <textarea id="notes" rows="3" placeholder="Anything else: artwork status, hardware, target market, compliance requirement, previous order reference..." maxlength="600"></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Your contact details</legend>
+
+      <div class="grid three">
+        <label class="field">
+          <span>Name</span>
+          <input id="buyerName" type="text" placeholder="Your name" maxlength="60">
+        </label>
+        <label class="field">
+          <span>Company</span>
+          <input id="buyerCompany" type="text" placeholder="Company name" maxlength="80">
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input id="buyerEmail" type="email" placeholder="you@company.com" maxlength="90">
+        </label>
+      </div>
+    </fieldset>
+
+    <p class="form-foot">
+      Nothing leaves this page. The text on the right is generated locally in your browser - you send it
+      yourself, to whomever you choose.
+    </p>
+  </form>
+
+  <aside class="panel preview">
+    <div class="panel-head preview-head">
+      <h2>Your enquiry</h2>
+      <div class="preview-actions">
+        <button type="button" id="copyBtn" class="btn">Copy text</button>
+        <button type="button" id="downloadBtn" class="btn ghost">Download .txt</button>
+      </div>
+    </div>
+    <pre id="output" class="output" aria-live="polite"></pre>
+    <p class="preview-note" id="previewNote">Generated locally. Edit anything before you send it.</p>
+  </aside>
+</section>
+
+<section id="receiver" class="receiver wrap">
+  <div class="receiver-card">
+    <div class="receiver-copy">
+      <p class="eyebrow">Who receives it</p>
+      <h2>JayiAcrylicGames is the factory, not a middleman</h2>
+      <p>
+        JAYI ACRYLIC INDUSTRY LIMITED has produced acrylic games and components since 2004, working with
+        importers, distributors and game brands on OEM and ODM projects. Cutting, polishing, engraving,
+        printing and assembly sit under one roof in Huizhou, so a specification change reaches the
+        production floor instead of another supplier's inbox.
+      </p>
+      <ul class="cap-list">
+        <li>Acrylic mahjong sets, board games, pieces and accessories</li>
+        <li>Display stands and picture frames</li>
+        <li>Cast and extruded sheet, 2 mm to 20 mm, colour matched to Pantone</li>
+        <li>Laser engraving, UV and screen printing, inlay, bending, assembly</li>
+        <li>Retail-ready packaging and full export documentation</li>
+        <li>Low MOQ on catalogue items, short trial runs welcome</li>
+      </ul>
+      <p class="contact-line">
+        <a href="mailto:games@jayiacrylic.com?subject=Acrylic%20RFQ">games@jayiacrylic.com</a>
+        <span class="dot">-</span>
+        <a href="https://jayiacrylicgames.com" target="_blank" rel="noopener">jayiacrylicgames.com</a>
+      </p>
+      <p class="addr">
+        Factory: Yangqiao, Boluo County, Huizhou, Guangdong, China<br>
+        Office: Zhonghui International Building, Jiangbei, Huizhou, Guangdong, China
+      </p>
+    </div>
+    <div class="receiver-side">
+      <p class="side-title">Send the generated enquiry to us</p>
+      <p class="side-body">
+        The text on the left already follows the structure our costing team works from, which is usually
+        the difference between one reply and five. Add the quantity tiers you care about and it can be
+        costed in a single pass.
+      </p>
+      <a class="btn primary" href="mailto:games@jayiacrylic.com?subject=Acrylic%20RFQ">Open an enquiry email</a>
+      <p class="side-foot">
+        Enquiries are answered during Guangdong business hours (UTC+8), normally within one working day.
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>MIT licensed. Fork it, retitle it for your own product category, keep the attribution.</p>
+    <p class="credit">Developed by the JayiAcrylicGames team.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
