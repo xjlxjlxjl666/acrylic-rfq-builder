@@ -352,3 +352,48 @@ textarea { resize: vertical; }
   .topnav { display: none; }
   .panel { padding: 18px; }
 }
+
+/* ---------------------------------------- build switcher (shared with apps) */
+.builds { padding-top: 4px; padding-bottom: 6px; }
+
+.builds-lede {
+  max-width: 74ch;
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.builds-lede code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: var(--accent-soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.version-switch {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.version-switch a,
+.version-switch span.current {
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink-soft);
+  background: #fff;
+}
+
+.version-switch a:hover { border-color: var(--accent); color: var(--accent); }
+
+.version-switch span.current {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}

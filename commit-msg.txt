@@ -1,0 +1,9 @@
+﻿v2.0.0: one enquiry core, six front ends
+
+- packages/core: shared RFQ engine + node:test suite
+- packages/ui: one stylesheet for all web builds
+- apps/react, apps/vue3, apps/vue2: real framework builds via Vite
+- apps/flutter: Dart port of the same core
+- desktop/python: Tkinter build packaged to a single windowed exe
+- site/: built output served by GitHub Pages
+- index.html: version switcher across every build

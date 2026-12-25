@@ -1,0 +1,51 @@
+# dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# build caches - the published Pages output in site/ is committed on purpose
+dist/
+build/
+*.local
+.vite/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.spec.bak
+
+# flutter / dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+flutter_export_environment.sh
+apps/flutter/build/
+apps/flutter/.flutter-plugins
+apps/flutter/.flutter-plugins-dependencies
+
+# editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db
+
+# logs and temp
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# built executables - published as release assets, not committed
+release/*.exe
+
+
+# scratch files
+commit-msg.txt
+*.tmp
+

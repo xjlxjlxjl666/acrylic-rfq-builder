@@ -1,0 +1,20 @@
+{
+  "name": "@jayi/rfq-core",
+  "version": "2.0.0",
+  "private": false,
+  "description": "Enquiry generator core for the Acrylic RFQ Builder - shared by every front end.",
+  "license": "MIT",
+  "author": "JayiAcrylicGames <games@jayiacrylic.com>",
+  "type": "module",
+  "main": "src/rfq-core.js",
+  "module": "src/rfq-core.js",
+  "exports": {
+    ".": "./src/rfq-core.js"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

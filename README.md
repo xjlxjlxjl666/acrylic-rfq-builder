@@ -1,12 +1,38 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 6f1cd492ee60e1ee7cd9c395567b8227_daf1c097003b11f29b6352540072b1e8
+    ReservedCode1: dd2FHPd+0FiLi+3gfpzCUmPHovIlPsPBO8WR+T8dIPBVFT6eGnMbecrwghfMeapOSB1981+Sa9HGm/E75TMFJBEJvNciCn/rDEf4Fr1NSHntN8KvDZYnlfBvFuKYLAGL4YDzREKiIdxi0bNLFOLUt9DIf/Fkd9pcgIFkUUq5gkH8ZupVg8LtDp0tu4A=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 6f1cd492ee60e1ee7cd9c395567b8227_daf1c097003b11f29b6352540072b1e8
+    ReservedCode2: dd2FHPd+0FiLi+3gfpzCUmPHovIlPsPBO8WR+T8dIPBVFT6eGnMbecrwghfMeapOSB1981+Sa9HGm/E75TMFJBEJvNciCn/rDEf4Fr1NSHntN8KvDZYnlfBvFuKYLAGL4YDzREKiIdxi0bNLFOLUt9DIf/Fkd9pcgIFkUUq5gkH8ZupVg8LtDp0tu4A=
+---
+
 # Acrylic RFQ Builder
 
-A single page tool that turns a rough acrylic product idea into a **structured RFQ** (request for
+A tool that turns a rough acrylic product idea into a **structured RFQ** (request for
 quotation) that a factory can price without a second round of questions.
 
-No install, no account, no upload. It runs entirely in the browser and the generated enquiry is
-copied into an email or downloaded as a text file.
+No install, no account, no upload. Run it in a browser, or run the Windows desktop build - the
+generated enquiry is copied into an email or saved as a text file.
 
 **Live page:** https://xjlxjlxjl666.github.io/acrylic-rfq-builder/
+
+### One core, six front ends
+
+The enquiry engine is written once, in `packages/core`, and every build calls it. The text that
+comes out is identical whichever face you use - the web page, React, Vue 3, Vue 2, the Flutter app
+or the Windows `.exe`.
+
+| Build | Stack | Where to open it |
+| --- | --- | --- |
+| Vanilla | Plain HTML / CSS / JS, no build step | https://xjlxjlxjl666.github.io/acrylic-rfq-builder/ |
+| React 18 | React + Vite | https://xjlxjlxjl666.github.io/acrylic-rfq-builder/site/react/ |
+| Vue 3 | Vue 3 + Vite | https://xjlxjlxjl666.github.io/acrylic-rfq-builder/site/vue3/ |
+| Vue 2 | Vue 2.7 + Vite | https://xjlxjlxjl666.github.io/acrylic-rfq-builder/site/vue2/ |
+| Flutter | Flutter / Dart, desktop or mobile | Build locally from `apps/flutter` |
+| Windows desktop | Python 3 + Tkinter, packaged with PyInstaller | [AcrylicRfqBuilder.exe](https://github.com/xjlxjlxjl666/acrylic-rfq-builder/releases/download/v2.0.0/AcrylicRfqBuilder.exe) |
 
 Built and maintained by the team at **JayiAcrylicGames** - acrylic board game and game accessory
 manufacturers in Huizhou, Guangdong, China.
@@ -119,15 +145,72 @@ acrylic used.
 **Do you sign an NDA?**
 Yes, before drawings or artwork are exchanged.
 
+## Repository layout
+
+```
+packages/core        the enquiry engine (ESM JavaScript) + node:test suite
+packages/ui          one stylesheet shared by the web builds
+apps/react           React 18 + Vite
+apps/vue3            Vue 3 + Vite
+apps/vue2            Vue 2.7 + Vite
+apps/flutter         Flutter app (Dart port of the same core)
+desktop/python       Windows desktop build (Tkinter) + PyInstaller script
+site/                built output of the React / Vue 2 / Vue 3 apps, served by GitHub Pages
+index.html           the vanilla build, served at the repository root
+release/             built AcrylicRfqBuilder.exe (published as a release asset)
+```
+
+## Build and test
+
+Requires Node 18 or newer.
+
+```bash
+npm install                 # installs the workspaces
+npm test                    # core unit tests (node:test)
+npm run build               # builds React, Vue 3 and Vue 2 into site/
+npm run build:react         # or one at a time
+npm run build:vue3
+npm run build:vue2
+```
+
+The Flutter app:
+
+```bash
+cd apps/flutter
+flutter pub get
+flutter analyze
+flutter test
+flutter run -d windows     # or: flutter build apk / flutter build web
+```
+
+The Windows executable (Python 3.10+):
+
+```powershell
+cd desktop\python
+powershell -ExecutionPolicy Bypass -File build_exe.ps1
+```
+
+PyInstaller writes `release\AcrylicRfqBuilder.exe` - a single file, no installer, no Python needed
+on the target machine.
+
 ## Technical notes
 
-- Plain HTML, CSS and JavaScript. No framework, no build step, no dependencies, no network calls.
-- The enquiry generator is a single readable module (`app.js`) exporting `RfqBuilder.buildEnquiry(data)`,
-  so the same logic can be reused in a quotation system or run under Node.
-- Works from `file://` as well as over HTTP. Nothing is stored or transmitted.
+- **The core is the product.** `packages/core/src/rfq-core.js` holds the field list, the option
+  lists, the ten supplier questions, the number formatting, the wrapper and `buildEnquiry(data)`.
+  Change it once and every build changes with it.
+- **The Python and Dart ports are checked against the JavaScript.** The desktop build was validated
+  by generating the same enquiry from both implementations and comparing the strings byte for
+  byte, so a buyer cannot tell which face produced the text.
+- **The vanilla build has no dependencies at all** - plain HTML, CSS and JavaScript, works from
+  `file://`, no network calls, nothing stored or transmitted.
+- **The framework builds are real framework builds**, not wrappers around the old page: React uses
+  `useState` + `useMemo`, Vue 3 uses `<script setup>` + `computed`, Vue 2 uses the Options API.
+  Vite emits relative asset paths (`base: './'`), so each build also works from a subfolder.
+- **Nothing is tracked.** No analytics, no fonts from a CDN, no email gate.
 
 ## License
 
 MIT. Use it, fork it, put your own logo on it.
 
 Developed by the JayiAcrylicGames team.
+*（内容由AI生成，仅供参考）*
